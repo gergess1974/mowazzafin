@@ -1,10 +1,16 @@
-/* شؤون الموظفين — service worker (offline) */
-var CACHE = 'mowazzafin-v2';
+/* شؤون الموظفين — عامل الخدمة (عمل كامل بدون إنترنت) */
+var CACHE = 'mowazzafin-v3';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon-512.png'];
 
 self.addEventListener('install', function(e){
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(FILES).catch(function(){}); }));
+  e.waitUntil(caches.open(CACHE).then(function(c){
+    return Promise.all(FILES.map(function(f){
+      return fetch(f, {cache:'reload'}).then(function(r){
+        if(r && (r.ok || r.type === 'opaque')) return c.put(f, r);
+      }).catch(function(){});
+    }));
+  }));
 });
 
 self.addEventListener('activate', function(e){
@@ -18,31 +24,35 @@ self.addEventListener('fetch', function(e){
   var req = e.request;
   if(req.method !== 'GET') return;
 
-  /* الصفحة نفسها: نجرّب الإنترنت أولًا (لتصلك أي تعديلات) ثم المحفوظ */
   if(req.mode === 'navigate'){
     e.respondWith(
-      fetch(req).then(function(res){
-        var copy = res.clone();
-        caches.open(CACHE).then(function(c){ c.put('./index.html', copy).catch(function(){}); });
-        return res;
-      }).catch(function(){
-        return caches.match('./index.html').then(function(hit){
-          return hit || caches.match('./') || new Response('لا يوجد اتصال', {status: 503});
+      caches.match('./index.html').then(function(hit){
+        var net = fetch(req).then(function(res){
+          if(res && res.ok){
+            var copy = res.clone();
+            caches.open(CACHE).then(function(c){ c.put('./index.html', copy).catch(function(){}); });
+          }
+          return res;
+        }).catch(function(){ return null; });
+        if(hit) return hit;
+        return net.then(function(res){
+          return res || caches.match('./') || new Response('لا يوجد اتصال', {status:503, headers:{'Content-Type':'text/plain; charset=utf-8'}});
         });
       })
     );
     return;
   }
 
-  /* بقية الملفات: من المحفوظ أولًا */
   e.respondWith(
     caches.match(req).then(function(hit){
       if(hit) return hit;
       return fetch(req).then(function(res){
-        var copy = res.clone();
-        caches.open(CACHE).then(function(c){ c.put(req, copy).catch(function(){}); });
+        if(res && res.ok){
+          var copy = res.clone();
+          caches.open(CACHE).then(function(c){ c.put(req, copy).catch(function(){}); });
+        }
         return res;
-      });
+      }).catch(function(){ return new Response('', {status:504}); });
     })
   );
 });
