@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شؤون الموظفين</title>
+<meta name="theme-color" content="#0f3d3e">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-512.png">
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#1d2321; --muted:#6b7570;
+    --brand:#0f3d3e; --brand2:#17605f; --gold:#b8892b; --line:#ded8cb;
+    --danger:#a02b2b; --ok:#1f6b45;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,"Segoe UI",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); font-size:17px; line-height:1.6; padding-bottom:76px}
+  header{background:var(--brand); color:#fff; padding:14px 16px 12px; position:sticky; top:0; z-index:20;
+    box-shadow:0 2px 8px rgba(0,0,0,.18); display:flex; align-items:center; gap:10px}
+  header .htxt{flex:1; min-width:0}
+  header h1{margin:0; font-size:20px; font-weight:700}
+  header .sub{margin-top:2px; font-size:13px; color:#cfe3df}
+  header button{background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); color:#fff;
+    border-radius:10px; padding:7px 10px; font-size:13px; display:flex; align-items:center; gap:6px}
+  header button svg{width:16px;height:16px}
+  main{padding:12px 12px 24px; max-width:820px; margin:0 auto}
+  section.view{display:none}
+  section.view.active{display:block}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px}
+  .card h2{margin:0 0 10px; font-size:17px; color:var(--brand)}
+  .muted{color:var(--muted); font-size:14px}
+  label{display:block; font-size:14px; color:#3d4a45; margin:10px 0 4px; font-weight:600}
+  input[type=text],input[type=tel],input[type=date],input[type=search],input[type=password],select{
+    width:100%; padding:11px 12px; font-size:17px; font-family:inherit; color:var(--ink);
+    background:#fdfcf9; border:1px solid #cfc8b9; border-radius:10px; outline:none}
+  input:focus,select:focus{border-color:var(--brand2); box-shadow:0 0 0 3px rgba(23,96,95,.15)}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  @media(max-width:360px){ .row2{grid-template-columns:1fr} }
+  button{font-family:inherit; font-size:16px; border-radius:11px; border:1px solid transparent; padding:12px 16px; cursor:pointer}
+  .btn{background:var(--brand); color:#fff; width:100%; font-weight:700; font-size:17px}
+  .btn:active{background:var(--brand2)}
+  .btn.ghost{background:#fff; color:var(--brand); border-color:var(--brand)}
+  .btn.danger{background:#fff; color:var(--danger); border-color:#d9b3b3}
+  .btn.small{width:auto; padding:8px 14px; font-size:15px; font-weight:600}
+  .btn[disabled]{opacity:.5}
+  .actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+  .searchwrap{position:relative; margin-bottom:10px}
+  .searchwrap input{padding-right:38px}
+  .searchwrap .ico{position:absolute; right:12px; top:50%; transform:translateY(-50%); color:var(--muted); display:flex}
+  ul.people{list-style:none; margin:0; padding:0}
+  ul.people li{background:#fff; border:1px solid var(--line); border-radius:12px; margin-bottom:8px; padding:12px 14px; display:flex; align-items:center; gap:10px}
+  ul.people li:active{background:#f7f4ec}
+  ul.people .who{flex:1; min-width:0}
+  ul.people .nm{font-weight:700; font-size:17px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  ul.people .meta{font-size:13px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  ul.people .chev{color:#b9b2a3; font-size:20px}
+  .empty{text-align:center; color:var(--muted); padding:26px 10px; font-size:15px}
+  .kv{display:grid; grid-template-columns:110px 1fr; gap:6px 10px; font-size:16px}
+  .kv dt{color:var(--muted); font-size:14px}
+  .kv dd{margin:0; font-weight:600; word-break:break-word}
+  .kv dd.blank{color:#b3aca0; font-weight:400}
+  .badge{display:inline-block; background:#fdf3d8; color:#8a6a12; border:1px solid #ecdcae; border-radius:7px; padding:1px 7px; font-size:12px; font-weight:600}
+  .chip{background:#eef3f0; color:var(--brand); border:1px solid #cfe0da; border-radius:999px; padding:7px 13px; font-size:14px; font-weight:600}
+  .chip.on{background:var(--brand); color:#fff; border-color:var(--brand)}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin:0 4px 10px}
+  .chk{display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px dashed var(--line)}
+  .chk:last-child{border-bottom:0}
+  .chk input{width:22px; height:22px; accent-color:var(--brand)}
+  .presets{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 4px}
+  .presets button{background:#eef3f0; color:var(--brand); border:1px solid #cfe0da; padding:9px 12px; font-size:15px; font-weight:600}
+  .presets button.on{background:var(--brand); color:#fff; border-color:var(--brand)}
+  nav.tabs{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line);
+    display:flex; z-index:30; padding-bottom:env(safe-area-inset-bottom)}
+  nav.tabs button{flex:1; background:none; border:0; padding:9px 2px 8px; color:var(--muted); font-size:12px; font-weight:600;
+    display:flex; flex-direction:column; align-items:center; gap:3px}
+  nav.tabs button .ti{height:22px; display:flex; align-items:center; justify-content:center}
+  nav.tabs button svg{width:22px; height:22px}
+  nav.tabs button.on{color:var(--brand)}
+  .note{background:#fbf6e9; border:1px solid #eadfc2; border-radius:12px; padding:12px; font-size:14px; color:#5c4d29}
+  .warn{background:#fff4f4; border:1px solid #e6c7c7; color:#7d2b2b; border-radius:12px; padding:11px 12px; font-size:14px}
+  .banner{background:#fff4f4; border:1px solid #e6c7c7; color:#7d2b2b; border-radius:12px; padding:10px 12px; font-size:14px; margin-bottom:10px; display:none}
+  .toast{position:fixed; bottom:86px; right:50%; transform:translateX(50%); background:#1d2321; color:#fff;
+    padding:11px 18px; border-radius:999px; font-size:15px; opacity:0; pointer-events:none; transition:opacity .25s; z-index:60; max-width:90vw; text-align:center}
+  .toast.show{opacity:.96}
+  /* شاشة القفل */
+  #view-lock{display:none}
+  #view-lock.active{display:flex; position:fixed; inset:0; z-index:100; background:linear-gradient(160deg,#0f3d3e,#17605f 70%,#1d7a72);
+    align-items:center; justify-content:center; padding:22px}
+  .lockbox{width:100%; max-width:360px; background:#fff; border-radius:18px; padding:22px 18px; box-shadow:0 18px 40px rgba(0,0,0,.3)}
+  .lockbox .logo{display:flex; justify-content:center; margin-bottom:6px}
+  .lockbox .logo img{width:74px;height:74px;border-radius:16px}
+  .lockbox h2{margin:6px 0 2px; text-align:center; font-size:19px; color:var(--brand)}
+  .lockbox p{margin:4px 0 12px; text-align:center; font-size:14px; color:var(--muted)}
+  .lockbox input{text-align:center; font-size:22px; letter-spacing:6px; padding:12px}
+  .lockbox input::placeholder{letter-spacing:0; font-size:17px}
+  .lockbox .btn{margin-top:14px}
+  .lockbox .err{color:var(--danger); font-size:14px; text-align:center; min-height:20px; margin-top:8px}
+  .lockbox .link{display:block; text-align:center; margin-top:14px; color:var(--brand2); font-size:14px; text-decoration:underline; background:none; border:0; width:100%}
+  #app{display:none}
+  #app.on{display:block}
+  #print-area{display:none}
+  @media print{
+    @page{ size:A4; margin:12mm }
+    body{background:#fff; padding:0; font-size:12pt; color:#000}
+    body>*{display:none !important}
+    #print-area{display:block !important}
+    #print-area h2{font-size:16pt; margin:0 0 2mm}
+    #print-area .pmeta{font-size:9pt; color:#444; margin-bottom:5mm}
+    #print-area table{width:100%; border-collapse:collapse; font-size:10pt}
+    #print-area th,#print-area td{border:1px solid #999; padding:4px 6px; text-align:right; vertical-align:top}
+    #print-area thead th{background:#eee; font-weight:700}
+    #print-area tr{page-break-inside:avoid}
+    #print-area .idcard{width:100%; border:1px solid #666; border-collapse:collapse; font-size:12pt}
+    #print-area .idcard th{background:#f0f0f0; width:38mm; text-align:right; font-weight:700}
+    #print-area .idcard td{padding:6px 8px}
+    #print-area .foot{margin-top:6mm; font-size:8.5pt; color:#555; border-top:1px solid #bbb; padding-top:2mm}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ شاشة القفل ============ -->
+<section id="view-lock" class="active">
+  <div class="lockbox">
+    <div class="logo"><img src="icon-512.png" alt=""></div>
+
+    <!-- أول تشغيل: إنشاء كلمة سر -->
+    <div id="lock-first" style="display:none">
+      <h2>كلمة سر جديدة</h2>
+      <p>هذه أول مرة تفتح فيها التطبيق. اختر كلمة سر من ٦ أرقام على الأقل، وستحتاجها في كل مرة.</p>
+      <input type="password" id="pin-new" inputmode="numeric" maxlength="12" placeholder="كلمة السر">
+      <input type="password" id="pin-new2" inputmode="numeric" maxlength="12" placeholder="أعد كتابتها" style="margin-top:10px">
+      <button class="btn" id="btn-create-pin">حفظ وفتح التطبيق</button>
+      <div class="err" id="err-first"></div>
+      <div class="note" style="margin-top:14px; font-size:13px">
+        لا نعرف كلمة سرك ولا نحتفظ بها. إن نسيتها لا يمكن فتح البيانات المحفوظة على هذا الهاتف،
+        والطريق الوحيد هو ملف نسخة احتياطية تحتفظ به أنت.
+      </div>
+    </div>
+
+    <!-- قفل: إدخال كلمة السر -->
+    <div id="lock-enter" style="display:none">
+      <h2>التطبيق مقفول</h2>
+      <p>أدخل كلمة السر للمتابعة</p>
+      <input type="password" id="pin-in" inputmode="numeric" maxlength="12" placeholder="كلمة السر">
+      <button class="btn" id="btn-unlock">فتح</button>
+      <div class="err" id="err-enter"></div>
+      <button class="link" id="btn-forgot">نسيت كلمة السر؟</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ التطبيق ============ -->
+<div id="app">
+<header>
+  <div class="htxt">
+    <h1>شؤون الموظفين</h1>
+    <div class="sub" id="hdr-sub">البيانات محفوظة على هذا الهاتف، مقفولة بكلمة سر</div>
+  </div>
+  <button id="btn-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>قفل</button>
+</header>
+
+<main>
+  <!-- ====== قائمة الموظفين ====== -->
+  <section class="view active" id="view-list">
+    <div class="searchwrap">
+      <input type="search" id="q" placeholder="ابحث بالاسم أو الكود أو الرقم القومي أو الموبايل" autocomplete="off">
+      <span class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></span>
+    </div>
+    <div class="chips">
+      <button class="chip on" id="chip-all">الكل</button>
+      <button class="chip" id="chip-missing">عليهم نواقص (<span id="missing-count">0</span>)</button>
+    </div>
+    <div id="list-count" class="muted" style="margin:2px 4px 10px"></div>
+    <ul class="people" id="people"></ul>
+    <div class="empty" id="list-empty" style="display:none">
+      لا يوجد موظفون بعد.<br>استورد ملف البيانات من تبويب «البيانات»، أو أضف موظفًا يدويًا.
+    </div>
+    <div id="trash-link" style="display:none; text-align:center; margin-top:14px">
+      <button class="btn ghost small" id="btn-trash">المحذوفون (<span id="trash-count">0</span>)</button>
+    </div>
+  </section>
+
+  <!-- ====== بطاقة موظف ====== -->
+  <section class="view" id="view-card">
+    <button class="btn ghost small" id="btn-back" style="margin-bottom:10px">↩ رجوع للقائمة</button>
+    <div class="card">
+      <h2 id="card-name"></h2>
+      <div id="card-missing" style="margin-bottom:8px"></div>
+      <div id="card-body"></div>
+      <div class="actions">
+        <button class="btn small" id="btn-edit">تعديل البيانات</button>
+        <button class="btn ghost small" id="btn-print-one">طباعة البطاقة</button>
+        <button class="btn danger small" id="btn-del">حذف</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== إضافة / تعديل ====== -->
+  <section class="view" id="view-form">
+    <div class="card">
+      <h2 id="form-title">إضافة موظف جديد</h2>
+      <div class="banner" id="form-banner"></div>
+      <label for="f-name">الاسم <span style="color:#a02b2b">*</span></label>
+      <input type="text" id="f-name" placeholder="الاسم الكامل" autocomplete="off">
+      <label for="f-job">الوظيفة</label>
+      <input type="text" id="f-job" placeholder="مثال: مدير إدارة" autocomplete="off">
+      <div class="row2">
+        <div><label for="f-code">كود الموظف</label><input type="text" id="f-code" inputmode="numeric" placeholder="مثال: 1042" autocomplete="off"></div>
+        <div><label for="f-grade">الدرجة الوظيفية</label><input type="text" id="f-grade" placeholder="مثال: الثانية" autocomplete="off"></div>
+      </div>
+      <label for="f-nid">الرقم القومي</label>
+      <input type="text" id="f-nid" inputmode="numeric" maxlength="14" placeholder="14 رقمًا" autocomplete="off">
+      <label for="f-mobile">رقم الموبايل</label>
+      <input type="tel" id="f-mobile" inputmode="tel" maxlength="15" placeholder="مثال: 01012345678" autocomplete="off">
+      <div class="row2">
+        <div><label for="f-ins">الرقم التأميني</label><input type="text" id="f-ins" inputmode="numeric" placeholder="الرقم التأميني" autocomplete="off"></div>
+        <div><label for="f-date">تاريخ استلام العمل</label><input type="date" id="f-date"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btn-save">حفظ</button>
+        <button class="btn ghost small" id="btn-cancel">إلغاء</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== التقارير ====== -->
+  <section class="view" id="view-reports">
+    <div class="card">
+      <h2>تقرير موظف واحد</h2>
+      <label for="r-one">اختر الموظف</label>
+      <select id="r-one"></select>
+      <div class="actions"><button class="btn" id="btn-print-card">طباعة تقرير الموظف</button></div>
+    </div>
+    <div class="card">
+      <h2>تقرير جميع الموظفين</h2>
+      <div class="muted">كل البيانات الثمانية لكل الموظفين في جدول واحد.</div>
+      <div class="actions"><button class="btn" id="btn-print-all">طباعة تقرير الجميع</button></div>
+    </div>
+    <div class="card">
+      <h2>تقرير بأعمدة مختارة</h2>
+      <div class="muted">الاسم دائمًا موجود، واختر معه ما تريد:</div>
+      <div class="presets" id="presets">
+        <button data-p="nid">الاسم + الرقم القومي</button>
+        <button data-p="mobile">الاسم + الموبايل</button>
+        <button data-p="code">الاسم + الكود</button>
+        <button data-p="job">الاسم + الوظيفة</button>
+      </div>
+      <div id="cols"></div>
+      <div class="actions"><button class="btn" id="btn-print-cols">طباعة التقرير المختار</button></div>
+    </div>
+  </section>
+
+  <!-- ====== البيانات ====== -->
+  <section class="view" id="view-data">
+    <div class="card">
+      <h2>استيراد ملف البيانات</h2>
+      <div class="muted">ملف JSON أو CSV أُعدّ لك من الورق. الملف يبقى على هاتفك، ولا يُرفع إلى أي مكان.</div>
+      <input type="file" id="file-import" accept=".json,.csv,application/json,text/csv" style="display:none">
+      <div class="actions"><button class="btn" id="btn-import">اختيار ملف للاستيراد</button></div>
+    </div>
+
+    <div class="card">
+      <h2>نسخة احتياطية مقفولة</h2>
+      <div class="muted">ملف واحد مشفّر بكلمة سرك، فيه كل الموظفين. احفظه في واتساب أو الإيميل أو أي مكان أمين، فهو طريق الرجوع الوحيد.</div>
+      <div class="actions">
+        <button class="btn" id="btn-backup">تنزيل نسخة مقفولة</button>
+        <button class="btn ghost small" id="btn-restore-backup">استعادة من نسخة</button>
+      </div>
+      <input type="file" id="file-backup" accept=".mzf,.json,application/json" style="display:none">
+    </div>
+
+    <div class="card">
+      <h2>ملفات مفتوحة (تحذير)</h2>
+      <div class="muted">بلا قفل: فيها أرقامًا قومية ظاهرة. لا ترسلها ولا ترفعها على الإنترنت.</div>
+      <div class="actions">
+        <button class="btn ghost small" id="btn-export-json">ملف بيانات JSON</button>
+        <button class="btn ghost small" id="btn-export-csv">جدول CSV للإكسل</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>كلمة السر</h2>
+      <div class="actions">
+        <button class="btn ghost small" id="btn-change-pin">تغيير كلمة السر</button>
+        <button class="btn danger small" id="btn-reset">حذف كل البيانات</button>
+      </div>
+      <div class="note" style="margin-top:12px">
+        <b>أين بياناتي؟</b> مشفّرة داخل هذا التطبيق على هذا الهاتف فقط، ولا تُرسل إلى أي مكان.
+        لا تمسح بيانات كروم لهذا الموقع، ولا تحذف التطبيق، قبل أن تنزّل نسخة احتياطية.
+      </div>
+    </div>
+
+    <div class="note">
+      <b>ملاحظة مهمة:</b> صفحة التطبيق على الإنترنت فارغة من أي بيانات، ويراها أي شخص يعرف الرابط.
+      بيانات الموظفين لا توجد إلا على هاتفك بعد الاستيراد.
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-view="view-list" class="on"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16.5 6.2a2.8 2.8 0 0 1 0 5.4"/><path d="M18 14.8c1.7.6 2.8 2.2 2.8 4.2"/></svg></span>الموظفون</button>
+  <button data-view="view-form"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg></span>إضافة</button>
+  <button data-view="view-reports"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4.5h10V9"/><rect x="3.5" y="9" width="17" height="7" rx="1.6"/><path d="M7 13.5h10v6H7z"/></svg></span>التقارير</button>
+  <button data-view="view-data"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v10"/><path d="M8.2 10l3.8 3.8 3.8-3.8"/><path d="M4.5 16.5v2.2c0 .7.6 1.3 1.3 1.3h12.4c.7 0 1.3-.6 1.3-1.3v-2.2"/></svg></span>البيانات</button>
+</nav>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="print-area"></div>
+<script>
+(function(){
+  'use strict';
+  var KEY='mowazzafin_v2', OLDKEY='mowazzafin_v1', TRYKEY='mowazzafin_v2_try';
+  var ITER=200000;
+  var COLS=[
+    {k:'name',l:'الاسم',always:true},
+    {k:'job',l:'الوظيفة'},
+    {k:'code',l:'كود الموظف'},
+    {k:'nid',l:'الرقم القومي'},
+    {k:'mobile',l:'رقم الموبايل'},
+    {k:'ins',l:'الرقم التأميني'},
+    {k:'grade',l:'الدرجة الوظيفية'},
+    {k:'date',l:'تاريخ استلام العمل'}
+  ];
+  var state={db:{employees:[],trash:[]}, key:null, meta:null, unlocked:false};
+  var editingId=null, currentId=null, filterMissing=false, pendingImport=null, hiddenAt=0;
+
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function toast(msg){var t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('show');},2400);}
+  function arDigits(s){return String(s||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});}
+  function norm(s){return arDigits(s).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ة/g,'ه')
+      .replace(/[^0-9a-z\u0600-\u06FF]/g,'');}
+  function fmtDate(d){ if(!d) return ''; var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d); return m? (m[3]+'/'+m[2]+'/'+m[1]) : d; }
+  function todayISO(){var d=new Date();var p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+  function sorted(){ return state.db.employees.slice().sort(function(a,b){ return String(a.name||'').localeCompare(String(b.name||''),'ar'); }); }
+  function missingOf(e){ return COLS.filter(function(c){ return c.k!=='name' && !String(e[c.k]||'').trim(); }).map(function(c){return c.l;}); }
+
+  /* ---------- التشفير ---------- */
+  var hasCrypto = !!(window.crypto && window.crypto.subtle);
+  function b64(buf){ var b=new Uint8Array(buf), s='', i; for(i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); }
+  function ub64(s){ var bin=atob(s), a=new Uint8Array(bin.length), i; for(i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
+  function te(s){ return new TextEncoder().encode(s); }
+  function td(b){ return new TextDecoder().decode(b); }
+  function deriveKey(pin, salt, iter){
+    return crypto.subtle.importKey('raw', te(pin), 'PBKDF2', false, ['deriveKey']).then(function(km){
+      return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:iter,hash:'SHA-256'}, km,
+        {name:'AES-GCM',length:256}, false, ['encrypt','decrypt']);
+    });
+  }
+  function encObj(key, obj){
+    var iv=crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({name:'AES-GCM',iv:iv}, key, te(JSON.stringify(obj))).then(function(ct){
+      return {iv:b64(iv), ct:b64(ct)};
+    });
+  }
+  function decObj(key, box){
+    return crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(box.iv)}, key, ub64(box.ct)).then(function(pt){
+      return JSON.parse(td(pt));
+    });
+  }
+  function persist(){
+    if(!state.key || !state.meta) return Promise.resolve();
+    var snapshot=JSON.parse(JSON.stringify(state.db));
+    return encObj(state.key, snapshot).then(function(box){
+      state.meta.data=box; state.meta.updated=new Date().toISOString();
+      try{ localStorage.setItem(KEY, JSON.stringify(state.meta)); }
+      catch(e){ toast('تعذّر الحفظ: مساحة الهاتف ممتلئة'); }
+    });
+  }
+
+  /* ---------- القفل ---------- */
+  function showLock(mode){
+    state.unlocked=false; state.key=null; state.db={employees:[],trash:[]};
+    $('app').classList.remove('on');
+    $('lock-first').style.display = (mode==='first')?'block':'none';
+    $('lock-enter').style.display = (mode==='first')?'none':'block';
+    $('err-first').textContent=''; $('err-enter').textContent='';
+    $('pin-new').value=''; $('pin-new2').value=''; $('pin-in').value='';
+    $('view-lock').classList.add('active');
+    setTimeout(function(){ var f=$('pin-in').style.display==='none'?$('pin-new'):$('pin-in'); try{f.focus();}catch(e){} },200);
+  }
+  function enterApp(){
+    state.unlocked=true;
+    $('view-lock').classList.remove('active');
+    $('app').classList.add('on');
+    renderList(); renderReports();
+    show('view-list');
+  }
+  function lockNow(){
+    if(!state.unlocked) return;
+    persist().then(function(){ showLock('enter'); });
+  }
+  function pinOk(p){ return /^\d{6,12}$/.test(p); }
+
+  function createPin(){
+    var p1=$('pin-new').value.trim(), p2=$('pin-new2').value.trim();
+    var err=$('err-first');
+    if(!pinOk(p1)){ err.textContent='كلمة السر ٦ أرقام على الأقل، أرقام فقط.'; return; }
+    if(p1!==p2){ err.textContent='الكلمتان غير متطابقتين.'; return; }
+    err.textContent='جارٍ التحضير…';
+    var salt=crypto.getRandomValues(new Uint8Array(16));
+    deriveKey(p1, salt, ITER).then(function(key){
+      return Promise.all([encObj(key,{ok:1}), encObj(key,{employees:[],trash:[]})]).then(function(boxes){
+        state.meta={v:2, iter:ITER, salt:b64(salt), check:boxes[0], data:boxes[1], updated:new Date().toISOString()};
+        localStorage.setItem(KEY, JSON.stringify(state.meta));
+        state.key=key; state.db={employees:[],trash:[]};
+        enterApp(); toast('تم إنشاء كلمة السر');
+      });
+    }).catch(function(){ err.textContent='تعذّر إنشاء القفل على هذا المتصفح.'; });
+  }
+
+  function tryUnlock(){
+    var p=$('pin-in').value.trim(), err=$('err-enter');
+    var t=readTry();
+    if(t.until && Date.now()<t.until){
+      err.textContent='انتظر '+Math.ceil((t.until-Date.now())/1000)+' ثانية ثم حاول مرة أخرى.';
+      return;
+    }
+    if(!p){ err.textContent='اكتب كلمة السر.'; return; }
+    err.textContent='جارٍ الفتح…';
+    var meta=state.meta;
+    deriveKey(p, ub64(meta.salt), meta.iter||ITER).then(function(key){
+      return decObj(key, meta.check).then(function(){ return key; });
+    }).then(function(key){
+      return decObj(key, meta.data).then(function(db){
+        if(!db || !Array.isArray(db.employees)) db={employees:[],trash:[]};
+        if(!Array.isArray(db.trash)) db.trash=[];
+        state.key=key; state.db=db; writeTry(0);
+        enterApp();
+      });
+    }).catch(function(){
+      var n=readTry().n+1; writeTry(n);
+      if(n>=5){ writeTry(0, Date.now()+30000); err.textContent='كلمة السر خطأ. توقف ٣٠ ثانية بعد ٥ محاولات.'; }
+      else { var left=5-n; err.textContent='كلمة السر خطأ. '+(left===1?'بقيت محاولة واحدة':'بقيت '+left+' محاولات')+' قبل التوقف.'; }
+    });
+  }
+  function readTry(){ try{ return JSON.parse(localStorage.getItem(TRYKEY))||{n:0,until:0}; }catch(e){ return {n:0,until:0}; } }
+  function writeTry(n, until){ try{ localStorage.setItem(TRYKEY, JSON.stringify({n:n||0, until:until||0})); }catch(e){} }
+
+  /* ---------- نافذة إدخال كلمة سر ---------- */
+  function askPins(title, sub, labels, btnText){
+    return new Promise(function(resolve){
+      var ov=document.createElement('div');
+      ov.style.cssText='position:fixed;inset:0;background:rgba(10,25,24,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px';
+      var inner='<div style="background:#fff;border-radius:16px;padding:18px;max-width:340px;width:100%">'+
+        '<div style="font-weight:700;font-size:17px;color:#0f3d3e">'+esc(title)+'</div>'+
+        '<div class="muted" style="margin:4px 0 8px">'+esc(sub||'')+'</div>';
+      labels.forEach(function(l,i){
+        inner+='<label>'+esc(l)+'</label><input type="password" inputmode="numeric" maxlength="12" id="ask-pin-'+i+'" style="width:100%;padding:11px;font-size:20px;text-align:center;letter-spacing:4px;border:1px solid #cfc8b9;border-radius:10px">';
+      });
+      inner+='<div class="actions" style="margin-top:14px"><button class="btn" id="ask-ok">'+esc(btnText||'تأكيد')+'</button>'+
+        '<button class="btn ghost small" id="ask-no">إلغاء</button></div>'+
+        '<div style="color:#a02b2b;font-size:14px;min-height:18px;margin-top:8px" id="ask-err"></div></div>';
+      ov.innerHTML=inner;
+      document.body.appendChild(ov);
+      ov.querySelector('#ask-ok').addEventListener('click',function(){
+        var vals=[];
+        for(var i=0;i<labels.length;i++) vals.push(ov.querySelector('#ask-pin-'+i).value.trim());
+        if(vals.some(function(v){return !v;})){ ov.querySelector('#ask-err').textContent='أكمل الحقول.'; return; }
+        document.body.removeChild(ov); resolve(vals);
+      });
+      ov.querySelector('#ask-no').addEventListener('click',function(){ document.body.removeChild(ov); resolve(null); });
+      setTimeout(function(){ try{ ov.querySelector('#ask-pin-0').focus(); }catch(e){} },150);
+    });
+  }
+
+  /* ---------- التنقل ---------- */
+  function show(view){
+    var vs=document.querySelectorAll('section.view');
+    for(var i=0;i<vs.length;i++) vs[i].classList.remove('active');
+    var el=$(view); if(el) el.classList.add('active');
+    var btns=document.querySelectorAll('nav.tabs button');
+    var tabFor=(view==='view-trash')?'view-list':view;
+    for(var j=0;j<btns.length;j++) btns[j].classList.toggle('on', btns[j].getAttribute('data-view')===tabFor);
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- القائمة ---------- */
+  function renderList(){
+    var q=norm($('q').value);
+    var all=sorted();
+    var miss=all.filter(function(e){ return missingOf(e).length>0; }).length;
+    $('missing-count').textContent=miss;
+    var rows=all.filter(function(e){
+      if(filterMissing && !missingOf(e).length) return false;
+      if(!q) return true;
+      return norm([e.name,e.code,e.nid,e.mobile,e.job].join(' ')).indexOf(q)>=0;
+    });
+    $('list-count').textContent = state.db.employees.length
+      ? ('عدد الموظفين: '+state.db.employees.length+(q?' — نتائج البحث: '+rows.length:'')) : '';
+    var ul=$('people'); ul.innerHTML='';
+    rows.forEach(function(e){
+      var li=document.createElement('li');
+      var meta=[]; if(e.job) meta.push(e.job); if(e.code) meta.push('كود '+e.code);
+      var m=missingOf(e).length;
+      li.innerHTML='<div class="who"><div class="nm">'+esc(e.name)+'</div><div class="meta">'+esc(meta.join(' · ')||'—')+'</div></div>'+
+        (m?'<span class="badge">ناقص '+m+'</span>':'')+'<div class="chev">‹</div>';
+      li.addEventListener('click',function(){ openCard(e.id); });
+      ul.appendChild(li);
+    });
+    $('list-empty').style.display = all.length? 'none':'block';
+    $('trash-link').style.display = state.db.trash.length? 'block':'none';
+    $('trash-count').textContent=state.db.trash.length;
+  }
+
+  /* ---------- البطاقة ---------- */
+  function openCard(id){
+    var e=state.db.employees.filter(function(x){return x.id===id;})[0];
+    if(!e) return;
+    currentId=id;
+    $('card-name').textContent=e.name||'بدون اسم';
+    var miss=missingOf(e);
+    $('card-missing').innerHTML = miss.length? '<span class="badge">ناقص: '+esc(miss.join('، '))+'</span>' : '';
+    var body='<dl class="kv">';
+    COLS.forEach(function(c){
+      if(c.k==='name') return;
+      var v=(c.k==='date')? fmtDate(e.date) : (e[c.k]||'');
+      body+='<dt>'+c.l+'</dt><dd class="'+(v?'':'blank')+'">'+(v?esc(v):'—')+'</dd>';
+    });
+    body+='</dl>';
+    $('card-body').innerHTML=body;
+    show('view-card');
+  }
+
+  /* ---------- النموذج ---------- */
+  function fillForm(e){
+    $('f-name').value=e?e.name:'';
+    $('f-job').value=e?e.job:'';
+    $('f-code').value=e?e.code:'';
+    $('f-grade').value=e?e.grade:'';
+    $('f-nid').value=e?e.nid:'';
+    $('f-mobile').value=e?e.mobile:'';
+    $('f-ins').value=e?e.ins:'';
+    $('f-date').value=e?e.date:'';
+    $('form-banner').style.display='none';
+  }
+  function banner(msg){var b=$('form-banner'); b.textContent=msg; b.style.display='block'; b.scrollIntoView({block:'center'});}
+  function openForm(id){
+    editingId=id||null;
+    var e=id? state.db.employees.filter(function(x){return x.id===id;})[0] : null;
+    $('form-title').textContent = e? 'تعديل بيانات: '+e.name : 'إضافة موظف جديد';
+    fillForm(e);
+    show('view-form');
+  }
+  function saveForm(){
+    var name=$('f-name').value.trim();
+    if(!name){ banner('الاسم مطلوب.'); $('f-name').focus(); return; }
+    var code=$('f-code').value.trim();
+    if(code){
+      var dup=state.db.employees.filter(function(x){ return x.id!==editingId && norm(x.code)===norm(code); })[0];
+      if(dup){ banner('كود «'+code+'» مستخدم بالفعل للموظف: '+dup.name+'. اختر كودًا آخر.'); return; }
+    }
+    var nid=arDigits($('f-nid').value).replace(/\D/g,'');
+    if(nid && nid.length!==14 && !confirm('الرقم القومي عادة 14 رقمًا، والمكتوب '+nid.length+' رقمًا. هل تحفظه كما هو؟')) return;
+    var mobile=arDigits($('f-mobile').value).replace(/[^\d+]/g,'');
+    if(mobile && mobile.replace(/\D/g,'').length<10 && !confirm('رقم الموبايل يبدو ناقصًا ('+mobile+'). هل تحفظه كما هو؟')) return;
+    var rec={ id: editingId || ('e'+Date.now()+Math.floor(Math.random()*1000)),
+      name:name, job:$('f-job').value.trim(), code:code, grade:$('f-grade').value.trim(),
+      nid:nid, mobile:mobile, ins:arDigits($('f-ins').value).trim(), date:$('f-date').value,
+      updated:new Date().toISOString() };
+    if(editingId){
+      for(var i=0;i<state.db.employees.length;i++) if(state.db.employees[i].id===editingId){
+        rec.created=state.db.employees[i].created||rec.updated; state.db.employees[i]=rec; break; }
+      toast('تم حفظ التعديل');
+    }else{ rec.created=rec.updated; state.db.employees.push(rec); toast('تمت إضافة الموظف'); }
+    persist();
+    editingId=null; $('q').value=''; renderList(); renderReports();
+    show('view-list');
+  }
+
+  /* ---------- التقارير ---------- */
+  function renderReports(){
+    var sel=$('r-one'); var cur=sel.value; sel.innerHTML='';
+    var all=sorted();
+    if(!all.length){ var o=document.createElement('option'); o.value=''; o.textContent='لا يوجد موظفون بعد'; sel.appendChild(o); }
+    else{
+      all.forEach(function(e){ var o=document.createElement('option'); o.value=e.id;
+        o.textContent=e.name+(e.code?' — كود '+e.code:''); sel.appendChild(o); });
+      if(cur && all.some(function(e){return e.id===cur;})) sel.value=cur;
+    }
+  }
+  function pFoot(){ return '<div class="foot">تطبيق «شؤون الموظفين» — بيانات محفوظة على هاتف المدير — طُبع في '+fmtDate(todayISO())+'</div>'; }
+  function doPrint(html, landscape){
+    $('print-area').innerHTML=(landscape?'<style>@page{size:A4 landscape;margin:10mm}</style>':'')+html;
+    window.print();
+  }
+  function printCardOf(e){
+    if(!e){ toast('اختر موظفًا أولًا'); return; }
+    var rows='';
+    COLS.forEach(function(c){ var v=(c.k==='date')? fmtDate(e.date) : (e[c.k]||'');
+      rows+='<tr><th>'+esc(c.l)+'</th><td>'+(v?esc(v):'—')+'</td></tr>'; });
+    doPrint('<h2>بطاقة موظف</h2><div class="pmeta">'+esc(e.name)+'</div><table class="idcard">'+rows+'</table>'+pFoot(), false);
+  }
+  function printAll(){
+    var all=sorted(); if(!all.length){ toast('لا يوجد موظفون بعد'); return; }
+    var head='<tr><th style="width:8mm">م</th>'+COLS.map(function(c){return '<th>'+esc(c.l)+'</th>';}).join('')+'</tr>';
+    var body=all.map(function(e,i){
+      return '<tr><td>'+(i+1)+'</td>'+COLS.map(function(c){
+        var v=(c.k==='date')? fmtDate(e.date) : (e[c.k]||''); return '<td>'+(v?esc(v):'')+'</td>'; }).join('')+'</tr>'; }).join('');
+    doPrint('<h2>تقرير جميع الموظفين</h2><div class="pmeta">العدد: '+all.length+' موظفًا</div><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table>'+pFoot(), true);
+  }
+  function selectedCols(){
+    var out=[], boxes=document.querySelectorAll('#cols input[type=checkbox]');
+    for(var i=0;i<boxes.length;i++) if(boxes[i].checked) out.push(boxes[i].getAttribute('data-k'));
+    return out;
+  }
+  function printCols(){
+    var keys=selectedCols();
+    if(!keys.length){ toast('اختر عمودًا واحدًا على الأقل'); return; }
+    var all=sorted(); if(!all.length){ toast('لا يوجد موظفون بعد'); return; }
+    var cols=COLS.filter(function(c){ return keys.indexOf(c.k)>=0; });
+    var head='<tr><th style="width:8mm">م</th><th>الاسم</th>'+cols.map(function(c){return '<th>'+esc(c.l)+'</th>';}).join('')+'</tr>';
+    var body=all.map(function(e,i){
+      return '<tr><td>'+(i+1)+'</td><td>'+esc(e.name)+'</td>'+cols.map(function(c){
+        var v=(c.k==='date')? fmtDate(e.date) : (e[c.k]||''); return '<td>'+(v?esc(v):'')+'</td>'; }).join('')+'</tr>'; }).join('');
+    doPrint('<h2>تقرير: الاسم + '+esc(cols.map(function(c){return c.l;}).join(' + '))+'</h2><div class="pmeta">العدد: '+all.length+' موظفًا</div><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table>'+pFoot(), false);
+  }
+  function buildCols(){
+    var box=$('cols');
+    COLS.forEach(function(c){
+      if(c.always) return;
+      var d=document.createElement('label'); d.className='chk';
+      d.innerHTML='<input type="checkbox" data-k="'+c.k+'"><span>'+esc(c.l)+'</span>';
+      box.appendChild(d);
+    });
+  }
+  function applyPreset(k){
+    var boxes=document.querySelectorAll('#cols input[type=checkbox]');
+    for(var i=0;i<boxes.length;i++) boxes[i].checked=(boxes[i].getAttribute('data-k')===k);
+    var ps=document.querySelectorAll('#presets button');
+    for(var j=0;j<ps.length;j++) ps[j].classList.toggle('on', ps[j].getAttribute('data-p')===k);
+  }
+
+  /* ---------- قراءة ملفات الاستيراد ---------- */
+  function normDate(v){
+    v=String(v||'').trim();
+    if(!v) return '';
+    if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+    var m=/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/.exec(v);
+    if(m){ var d=m[1].length===1?'0'+m[1]:m[1], mo=m[2].length===1?'0'+m[2]:m[2]; return m[3]+'-'+mo+'-'+d; }
+    if(/^\d{5}$/.test(v)){ // تاريخ إكسل
+      var ms=(parseInt(v,10)-25569)*86400000, dt=new Date(ms);
+      var p=function(n){return (n<10?'0':'')+n;};
+      return dt.getUTCFullYear()+'-'+p(dt.getUTCMonth()+1)+'-'+p(dt.getUTCDate());
+    }
+    return v;
+  }
+  var ALIAS={
+    name:['name','الاسم','اسم','اسم الموظف','اسم الموظفة'],
+    job:['job','الوظيفة','وظيفة','الوظيفه','الوظيفة الحالية','المسمى الوظيفي'],
+    code:['code','employee_code','كود الموظف','الكود','كود','رقم الموظف'],
+    nid:['nid','national_id','الرقم القومي','القومي','الرقم القومى'],
+    mobile:['mobile','phone','رقم الموبايل','الموبايل','الهاتف','رقم الهاتف','موبايل'],
+    ins:['ins','insurance','insurance_no','الرقم التأميني','التأميني','الرقم التامينى','التاميني'],
+    grade:['grade','الدرجة الوظيفية','الدرجة','الدرجه','الدرجةالوظيفية'],
+    date:['date','hire_date','تاريخ استلام العمل','تاريخ التعيين','تاريخ الاستلام']
+  };
+  function fieldOfHeader(h){
+    var n=norm(h);
+    for(var k in ALIAS){ if(!ALIAS.hasOwnProperty(k)) continue;
+      for(var i=0;i<ALIAS[k].length;i++) if(norm(ALIAS[k][i])===n) return k; }
+    return null;
+  }
+  function makeRec(o){
+    var g=function(k){
+      var list=ALIAS[k];
+      for(var i=0;i<list.length;i++){
+        var v=o[list[i]];
+        if(v!=null && String(v).trim()!=='') return String(v).trim();
+      }
+      return '';
+    };
+    return {name:g('name'), job:g('job'), code:arDigits(g('code')), grade:g('grade'),
+      nid:arDigits(g('nid')).replace(/\D/g,''), mobile:arDigits(g('mobile')).replace(/[^\d+]/g,''),
+      ins:arDigits(g('ins')).replace(/\s/g,''), date:normDate(g('date'))};
+  }
+  function parseCSV(text){
+    text=String(text).replace(/^\uFEFF/,'');
+    var first=(text.split(/\r?\n/)[0]||'');
+    var delim=(first.split(';').length>first.split(',').length)?';':((first.indexOf('\t')>=0)?'\t':',');
+    var rows=[], row=[], cur='', q=false, i, c;
+    for(i=0;i<text.length;i++){
+      c=text[i];
+      if(q){
+        if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c;
+      }else{
+        if(c==='"') q=true;
+        else if(c===delim){ row.push(cur); cur=''; }
+        else if(c==='\n'){ row.push(cur); rows.push(row); row=[]; cur=''; }
+        else if(c==='\r'){ }
+        else cur+=c;
+      }
+    }
+    if(cur!==''||row.length){ row.push(cur); rows.push(row); }
+    return rows.filter(function(r){ return r.some(function(x){ return String(x).trim()!==''; }); });
+  }
+  function parseImportText(text, fname){
+    var t=String(text).replace(/^\uFEFF/,'').trim();
+    var out=[];
+    if(t.charAt(0)==='{' || t.charAt(0)==='['){
+      var o=JSON.parse(t);
+      var arr=Array.isArray(o)? o : (o.employees||o.records||null);
+      if(!Array.isArray(arr)) throw new Error('no-employees');
+      arr.forEach(function(r){ if(r && typeof r==='object') out.push(makeRec(r)); });
+      return out;
+    }
+    var rows=parseCSV(t);
+    if(!rows.length) return out;
+    var map=null;
+    if(rows[0].length>=2){
+      var hits=rows[0].map(fieldOfHeader).filter(Boolean);
+      if(hits.length>=2){
+        map=rows[0].map(fieldOfHeader);
+        rows=rows.slice(1);
+      }
+    }
+    rows.forEach(function(r){
+      var obj={};
+      if(map){ map.forEach(function(k,i){ if(k) obj[k]=r[i]; }); }
+      else { ['name','job','code','nid','mobile','ins','grade','date'].forEach(function(k,i){ obj[k]=r[i]; }); }
+      var rec=makeRec(obj);
+      if(rec.name || rec.nid || rec.code) out.push(rec);
+    });
+    return out;
+  }
+
+  function startImport(file){
+    var r=new FileReader();
+    r.onload=function(){
+      var recs;
+      try{ recs=parseImportText(r.result, file.name); }
+      catch(e){ alert('تعذّر قراءة الملف. تأكد أنه ملف JSON أو CSV أُعدّ للتطبيق.'); return; }
+      if(!recs.length){ alert('لم أجد أي موظف في هذا الملف.'); return; }
+      pendingImport=recs;
+      renderPreview(recs, file.name);
+    };
+    r.onerror=function(){ alert('تعذّرت قراءة الملف.'); };
+    r.readAsText(file,'utf-8');
+  }
+
+  function renderPreview(recs, fname){
+    var box=$('import-preview');
+    var noName=recs.filter(function(r){return !r.name;}).length;
+    var noCode=recs.filter(function(r){return !r.code;}).length;
+    var noNid=recs.filter(function(r){return !r.nid;}).length;
+    var noDate=recs.filter(function(r){return !r.date;}).length;
+    var codes={}, dup=0;
+    recs.forEach(function(r){ if(!r.code) return; var k=norm(r.code); if(codes[k]) dup++; codes[k]=1; });
+    var h='<div class="card" style="border-color:#b8892b">';
+    h+='<h2>مراجعة قبل الاستيراد</h2>';
+    h+='<div class="muted">الملف: '+esc(fname)+'</div>';
+    h+='<div style="font-size:16px; margin-top:8px"><b>'+recs.length+'</b> موظفًا في الملف.</div>';
+    var notes=[];
+    if(noName) notes.push(noName+' بلا اسم');
+    if(noCode) notes.push(noCode+' بلا كود');
+    if(noNid) notes.push(noNid+' بلا رقم قومي');
+    if(noDate) notes.push(noDate+' بلا تاريخ استلام عمل');
+    if(dup) notes.push(dup+' كودًا مكررًا');
+    if(notes.length) h+='<div class="note" style="margin-top:10px">نواقص: '+esc(notes.join(' · '))+'</div>';
+    h+='<div class="muted" style="margin-top:10px">الموظفون الحاليون على الهاتف: '+state.db.employees.length+'</div>';
+    h+='<div class="actions">';
+    if(state.db.employees.length) h+='<button class="btn" id="imp-replace">استبدال الكل</button><button class="btn ghost small" id="imp-merge">إضافة الجديد فقط</button>';
+    else h+='<button class="btn" id="imp-replace">إدخال البيانات</button>';
+    h+='<button class="btn ghost small" id="imp-cancel">إلغاء</button></div>';
+    h+='<div class="warn" style="margin-top:12px">'+(state.db.employees.length? 'الاستبدال يمسح الموجود ويضع بيانات الملف مكانه.' : 'البيانات ستُحفظ على هذا الهاتف مشفّرة بكلمة سرك.')+'</div>';
+    h+='</div>';
+    box.innerHTML=h; box.style.display='block';
+    box.scrollIntoView({block:'start'});
+    var b1=$('imp-replace'); if(b1) b1.addEventListener('click',function(){ applyImport('replace'); });
+    var b2=$('imp-merge'); if(b2) b2.addEventListener('click',function(){ applyImport('merge'); });
+    $('imp-cancel').addEventListener('click',function(){ pendingImport=null; box.style.display='none'; box.innerHTML=''; });
+  }
+
+  function applyImport(mode){
+    var recs=pendingImport||[];
+    if(!recs.length) return;
+    var now=new Date().toISOString();
+    var made=recs.map(function(r,i){
+      return {id:'e'+Date.now()+i+Math.floor(Math.random()*100), name:r.name, job:r.job, code:r.code,
+        grade:r.grade, nid:r.nid, mobile:r.mobile, ins:r.ins, date:r.date, created:now, updated:now};
+    });
+    if(mode==='replace'){
+      state.db={employees:made, trash:[]};
+    }else{
+      var seen={};
+      state.db.employees.forEach(function(e){ if(e.code) seen[norm(e.code)]=1; });
+      made.forEach(function(r){
+        if(r.code && seen[norm(r.code)]) return;
+        if(r.code) seen[norm(r.code)]=1;
+        state.db.employees.push(r);
+      });
+    }
+    pendingImport=null;
+    $('import-preview').style.display='none'; $('import-preview').innerHTML='';
+    persist().then(function(){
+      renderList(); renderReports();
+      show('view-list');
+      toast('تم استيراد '+made.length+' موظفًا');
+    });
+  }
+
+  /* ---------- التصدير والنسخ ---------- */
+  function download(name, text, mime){
+    var blob=new Blob([text],{type:mime||'application/json;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url; a.download=name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); },2000);
+  }
+  function makeBackup(){
+    if(!state.key){ toast('التطبيق مقفول'); return; }
+    persist().then(function(){
+      var env={app:'mowazzafin', kind:'backup', v:2, iter:state.meta.iter, salt:state.meta.salt,
+        check:state.meta.check, data:state.meta.data, exportedAt:new Date().toISOString()};
+      download('mowazzafin-backup-'+todayISO()+'.json', JSON.stringify(env));
+      toast('نُزّلت النسخة المقفولة');
+    });
+  }
+  function restoreBackupFile(file){
+    var r=new FileReader();
+    r.onload=function(){
+      var env;
+      try{ env=JSON.parse(String(r.result)); }catch(e){ alert('الملف غير صالح.'); return; }
+      if(!env || !env.salt || !env.data){ alert('هذا ليس ملف نسخة احتياطية للتطبيق.'); return; }
+      askPins('كلمة سر النسخة','أدخل كلمة السر التي كانت على التطبيق عند إنشاء هذه النسخة.',['كلمة السر'],'فتح النسخة').then(function(vals){
+        if(!vals) return;
+        var iter=env.iter||ITER;
+        deriveKey(vals[0], ub64(env.salt), iter).then(function(key){
+          return decObj(key, env.data).then(function(db){
+            if(!db || !Array.isArray(db.employees)) throw new Error('bad');
+            if(!Array.isArray(db.trash)) db.trash=[];
+            if(!confirm('ستُستبدل بيانات هذا الهاتف ببيانات النسخة ('+db.employees.length+' موظفًا). هل تريد المتابعة؟')) return;
+            state.key=key;
+            state.meta={v:2, iter:iter, salt:env.salt, check:env.check, data:env.data, updated:new Date().toISOString()};
+            state.db=db;
+            persist().then(function(){
+              if(!state.unlocked){ state.unlocked=true; enterApp(); }
+              else { renderList(); renderReports(); show('view-list'); }
+              toast('تمت الاستعادة');
+            });
+          });
+        }).catch(function(){ alert('كلمة السر خطأ، أو الملف تالف.'); });
+      });
+    };
+    r.onerror=function(){ alert('تعذّرت قراءة الملف.'); };
+    r.readAsText(file,'utf-8');
+  }
+  function csvCell(v){ v=String(v==null?'':v); return '"'+v.replace(/"/g,'""')+'"'; }
+  function exportCSV(){
+    var all=sorted(); if(!all.length){ toast('لا يوجد موظفون بعد'); return; }
+    if(!confirm('هذا الملف مفتوح بلا قفل وفيه أرقام قومية. احفظه على جهازك ولا ترسله. متابعة؟')) return;
+    var lines=[COLS.map(function(c){return csvCell(c.l);}).join(',')];
+    all.forEach(function(e){ lines.push(COLS.map(function(c){
+      var v=(c.k==='date')? fmtDate(e.date) : (e[c.k]||''); return csvCell(v); }).join(',')); });
+    download('mowazzafin-table-'+todayISO()+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');
+    toast('نُزّل ملف CSV');
+  }
+  function exportJSON(){
+    var all=sorted(); if(!all.length){ toast('لا يوجد موظفون بعد'); return; }
+    if(!confirm('هذا الملف مفتوح بلا قفل وفيه أرقام قومية. احفظه على جهازك ولا ترسله. متابعة؟')) return;
+    var payload={app:'mowazzafin', format:'employees-v1', generatedAt:todayISO(),
+      employees:all.map(function(e){ return {name:e.name,job:e.job,code:e.code,nid:e.nid,mobile:e.mobile,ins:e.ins,grade:e.grade,date:e.date}; })};
+    download('mowazzafin-data-'+todayISO()+'.json', JSON.stringify(payload,null,1));
+    toast('نُزّل ملف البيانات');
+  }
+
+  /* ---------- المحذوفون ---------- */
+  var trashView=document.createElement('section');
+  trashView.className='view'; trashView.id='view-trash';
+  document.querySelector('main').appendChild(trashView);
+  function renderTrash(){
+    var h='<button class="btn ghost small" id="btn-back2" style="margin-bottom:10px">↩ رجوع للقائمة</button>';
+    h+='<div class="card"><h2>المحذوفون</h2><div class="muted">هؤلاء خارج القوائم والتقارير. يمكنك استعادتهم أو حذفهم نهائيًا.</div>';
+    if(!state.db.trash.length){ h+='<div class="empty">لا يوجد محذوفون.</div>'; }
+    else{
+      state.db.trash.forEach(function(e){
+        h+='<div style="border-top:1px solid #ded8cb; padding:12px 0"><div style="font-weight:700">'+esc(e.name)+'</div>'+
+           '<div class="muted" style="font-size:13px">'+(e.job?esc(e.job):'')+(e.code?' · كود '+esc(e.code):'')+'</div>'+
+           '<div class="actions" style="margin-top:8px"><button class="btn small ghost" data-restore="'+esc(e.id)+'">استعادة</button>'+
+           '<button class="btn small danger" data-purge="'+esc(e.id)+'">حذف نهائي</button></div></div>';
+      });
+    }
+    h+='</div>';
+    trashView.innerHTML=h;
+    $('btn-back2').addEventListener('click',function(){ show('view-list'); });
+    trashView.querySelectorAll('[data-restore]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var id=b.getAttribute('data-restore');
+        for(var i=0;i<state.db.trash.length;i++) if(state.db.trash[i].id===id){ state.db.employees.push(state.db.trash[i]); state.db.trash.splice(i,1); break; }
+        persist(); renderList(); renderReports(); renderTrash(); toast('تمت الاستعادة');
+      });
+    });
+    trashView.querySelectorAll('[data-purge]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var id=b.getAttribute('data-purge');
+        if(!confirm('حذف نهائي بلا رجعة؟')) return;
+        state.db.trash=state.db.trash.filter(function(x){return x.id!==id;});
+        persist(); renderTrash(); renderList();
+      });
+    });
+  }
+
+  /* ---------- كلمة السر ---------- */
+  function changePin(){
+    askPins('كلمة السر الحالية','أدخل كلمة السر الحالية للتأكيد.',['كلمة السر الحالية'],'متابعة').then(function(v1){
+      if(!v1) return;
+      deriveKey(v1[0], ub64(state.meta.salt), state.meta.iter||ITER).then(function(key){
+        return decObj(key, state.meta.check).then(function(){
+          return askPins('كلمة سر جديدة','٦ أرقام على الأقل، ثم أعد كتابتها.',['كلمة السر الجديدة','أعد كتابتها'],'حفظ');
+        });
+      }).then(function(v2){
+        if(!v2) return;
+        if(!pinOk(v2[0])){ alert('كلمة السر ٦ أرقام على الأقل، أرقام فقط.'); return; }
+        if(v2[0]!==v2[1]){ alert('الكلمتان غير متطابقتين.'); return; }
+        var salt=crypto.getRandomValues(new Uint8Array(16));
+        return deriveKey(v2[0], salt, ITER).then(function(nk){
+          return Promise.all([encObj(nk,{ok:1}), encObj(nk,state.db)]).then(function(boxes){
+            state.key=nk;
+            state.meta={v:2, iter:ITER, salt:b64(salt), check:boxes[0], data:boxes[1], updated:new Date().toISOString()};
+            localStorage.setItem(KEY, JSON.stringify(state.meta));
+            toast('تم تغيير كلمة السر');
+            alert('تم التغيير. النسخ الاحتياطية القديمة تُفتح بكلمة السر القديمة، فأنشئ نسخة جديدة الآن.');
+          });
+        });
+      }).catch(function(){ alert('كلمة السر الحالية خطأ.'); });
+    });
+  }
+  function resetAll(){
+    if(!confirm('سيُحذف كل شيء من هذا الهاتف نهائيًا: الموظفون وكلمة السر. هل أنت متأكد؟')) return;
+    if(!confirm('تأكيد أخير: هل حفظت نسخة احتياطية مقفولة؟')) return;
+    try{ localStorage.removeItem(KEY); localStorage.removeItem(TRYKEY); }catch(e){}
+    state={db:{employees:[],trash:[]}, key:null, meta:null, unlocked:false};
+    showLock('first');
+    toast('حُذفت كل البيانات');
+  }
+
+  /* ---------- نسيت كلمة السر ---------- */
+  var lockFile=document.createElement('input');
+  lockFile.id='file-lock-restore';
+  lockFile.type='file'; lockFile.accept='.mzf,application/json'; lockFile.style.display='none';
+  document.body.appendChild(lockFile);
+  lockFile.addEventListener('change',function(){
+    if(this.files && this.files[0]) restoreBackupFile(this.files[0]);
+    this.value='';
+  });
+
+  function showForgot(){
+    var ov=document.createElement('div');
+    ov.style.cssText='position:fixed;inset:0;background:rgba(10,25,24,.6);z-index:210;display:flex;align-items:center;justify-content:center;padding:18px';
+    ov.innerHTML='<div style="background:#fff;border-radius:16px;padding:18px;max-width:360px;width:100%">'+
+      '<div style="font-weight:700;font-size:17px;color:#0f3d3e">نسيت كلمة السر</div>'+
+      '<div style="font-size:15px;line-height:1.7;margin:8px 0 12px">لا أحد يعرف كلمة سرك ولا نحتفظ بها؛ فالبيانات مشفّرة داخل هذا الهاتف.'+
+      '<br>إن كان عندك ملف <b>نسخة احتياطية مقفولة</b>، فافتحه بكلمة السر التي كانت عند إنشائه.'+
+      '<br>وإن لم يكن، فلا سبيل لفتح البيانات القديمة، والبديل هو البدء من جديد واستيراد ملف البيانات مرة أخرى.</div>'+
+      '<button class="btn" id="fg-restore">استعادة من نسخة احتياطية</button>'+
+      '<div class="actions"><button class="btn danger small" id="fg-reset">البدء من جديد (يمسح البيانات)</button>'+
+      '<button class="btn ghost small" id="fg-close">إغلاق</button></div></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('#fg-close').addEventListener('click',function(){ ov.remove(); });
+    ov.querySelector('#fg-restore').addEventListener('click',function(){ ov.remove(); lockFile.click(); });
+    ov.querySelector('#fg-reset').addEventListener('click',function(){ ov.remove(); lockReset(); });
+  }
+  function lockReset(){
+    if(!confirm('سيُحذف كل ما على هذا الهاتف: الموظفون وكلمة السر. لا رجعة في ذلك.')) return;
+    var t=prompt('للتأكيد اكتب كلمة: حذف');
+    if(t===null) return;
+    if(norm(t)!=='حذف'){ alert('لم تُكتب الكلمة، فأُلغي الحذف.'); return; }
+    try{ localStorage.removeItem(KEY); localStorage.removeItem(TRYKEY); }catch(e){}
+    state={db:{employees:[],trash:[]}, key:null, meta:null, unlocked:false};
+    showLock('first');
+  }
+
+  /* ---------- الأحداث ---------- */
+  function bind(){
+    $('btn-create-pin').addEventListener('click', createPin);
+    $('pin-new2').addEventListener('keydown',function(e){ if(e.key==='Enter') createPin(); });
+    $('btn-unlock').addEventListener('click', tryUnlock);
+    $('pin-in').addEventListener('keydown',function(e){ if(e.key==='Enter') tryUnlock(); });
+    $('btn-forgot').addEventListener('click', showForgot);
+    $('btn-lock').addEventListener('click', lockNow);
+
+    $('q').addEventListener('input', renderList);
+    $('chip-all').addEventListener('click', function(){ filterMissing=false; $('chip-all').classList.add('on'); $('chip-missing').classList.remove('on'); renderList(); });
+    $('chip-missing').addEventListener('click', function(){ filterMissing=true; $('chip-missing').classList.add('on'); $('chip-all').classList.remove('on'); renderList(); });
+
+    var tabs=document.querySelectorAll('nav.tabs button');
+    for(var i=0;i<tabs.length;i++){
+      tabs[i].addEventListener('click', function(){
+        var v=this.getAttribute('data-view');
+        if(v==='view-form'){ openForm(null); return; }
+        if(v==='view-list'){ renderList(); }
+        if(v==='view-reports'){ renderReports(); }
+        show(v);
+      });
+    }
+    $('btn-back').addEventListener('click', function(){ renderList(); show('view-list'); });
+    $('btn-edit').addEventListener('click', function(){ if(currentId) openForm(currentId); });
+    $('btn-print-one').addEventListener('click', function(){
+      printCardOf(state.db.employees.filter(function(x){return x.id===currentId;})[0]);
+    });
+    $('btn-del').addEventListener('click', function(){
+      var e=state.db.employees.filter(function(x){return x.id===currentId;})[0];
+      if(!e) return;
+      if(!confirm('حذف «'+e.name+'» من القائمة؟ سيُنقل إلى «المحذوفون» ويمكن استعادته.')) return;
+      state.db.employees=state.db.employees.filter(function(x){return x.id!==currentId;});
+      e.deletedAt=new Date().toISOString(); state.db.trash.push(e);
+      persist(); renderList(); renderReports(); show('view-list'); toast('نُقل إلى المحذوفين');
+    });
+    $('btn-save').addEventListener('click', saveForm);
+    $('btn-cancel').addEventListener('click', function(){ editingId=null; renderList(); show('view-list'); });
+    $('btn-print-card').addEventListener('click', function(){
+      var id=$('r-one').value;
+      printCardOf(state.db.employees.filter(function(x){return x.id===id;})[0]);
+    });
+    $('btn-print-all').addEventListener('click', printAll);
+    $('btn-print-cols').addEventListener('click', printCols);
+    var ps=document.querySelectorAll('#presets button');
+    for(var k=0;k<ps.length;k++) ps[k].addEventListener('click', function(){ applyPreset(this.getAttribute('data-p')); });
+
+    $('btn-import').addEventListener('click', function(){ $('file-import').click(); });
+    $('file-import').addEventListener('change', function(){
+      if(this.files && this.files[0]) startImport(this.files[0]);
+      this.value='';
+    });
+    $('btn-backup').addEventListener('click', makeBackup);
+    $('btn-restore-backup').addEventListener('click', function(){ $('file-backup').click(); });
+    $('file-backup').addEventListener('change', function(){
+      if(this.files && this.files[0]) restoreBackupFile(this.files[0]);
+      this.value='';
+    });
+    $('btn-export-json').addEventListener('click', exportJSON);
+    $('btn-export-csv').addEventListener('click', exportCSV);
+    $('btn-change-pin').addEventListener('click', changePin);
+    $('btn-reset').addEventListener('click', resetAll);
+    $('btn-trash').addEventListener('click', function(){ renderTrash(); show('view-trash'); });
+
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden){ hiddenAt=Date.now(); }
+      else if(hiddenAt && state.unlocked && Date.now()-hiddenAt>60000){ lockNow(); }
+    });
+    window.addEventListener('afterprint', function(){ $('print-area').innerHTML=''; });
+  }
+
+  /* ---------- بدء التشغيل ---------- */
+  function init(){
+    try{ localStorage.removeItem(OLDKEY); }catch(e){}
+    var pv=document.createElement('div');
+    pv.id='import-preview'; pv.style.display='none';
+    var vd=$('view-data'); vd.insertBefore(pv, vd.firstChild);
+    buildCols(); bind();
+    if(!hasCrypto){
+      $('lock-first').style.display='block';
+      $('lock-first').innerHTML='<h2>المتصفح لا يدعم القفل</h2><p>افتح التطبيق من كروم على رابط https، لا من ملف محفوظ.</p>';
+      $('view-lock').classList.add('active');
+      return;
+    }
+    var raw=null;
+    try{ raw=localStorage.getItem(KEY); }catch(e){}
+    if(raw){
+      try{ state.meta=JSON.parse(raw); }catch(e){ state.meta=null; }
+    }
+    if(state.meta && state.meta.salt && state.meta.data){ showLock('enter'); }
+    else { showLock('first'); }
+  }
+  init();
+})();
+</script>
+</body>
+</html>
