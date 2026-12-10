@@ -259,7 +259,7 @@
     <div class="card">
       <h2>استيراد ملف البيانات</h2>
       <div class="muted">ملف JSON أو CSV أُعدّ لك من الورق. الملف يبقى على هاتفك، ولا يُرفع إلى أي مكان.</div>
-      <input type="file" id="file-import" accept=".json,.csv,application/json,text/csv" style="display:none">
+      <input type="file" id="file-import" accept="*/*" style="display:none">
       <div class="actions"><button class="btn" id="btn-import">اختيار ملف للاستيراد</button></div>
     </div>
 
@@ -270,7 +270,7 @@
         <button class="btn" id="btn-backup">تنزيل نسخة مقفولة</button>
         <button class="btn ghost small" id="btn-restore-backup">استعادة من نسخة</button>
       </div>
-      <input type="file" id="file-backup" accept=".mzf,.json,application/json" style="display:none">
+      <input type="file" id="file-backup" accept="*/*" style="display:none">
     </div>
 
     <div class="card">
