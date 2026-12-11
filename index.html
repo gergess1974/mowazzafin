@@ -968,6 +968,11 @@
     return state.db.bonus;
   }
   function money(cents){ var n=(cents||0)/100; return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  /* أرقام عربية للطباعة فقط — التخزين والحساب يبقيان بالأرقام اللاتينية */
+  function arNum(s){ return String(s==null?'':s).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
+  function arDec(v){ return arNum(String(v==null?'':v)).replace(/\./g,'٫'); }
+  function arMoney(cents){ return arNum(money(cents)).replace(/\./g,'٫').replace(/,/g,'٬'); }
+  function arDate(iso){ return arNum(fmtDate(iso)); }
   function parseAmt(s){ s=arDigits(String(s==null?'':s)).replace(/[^\d.]/g,''); if(!s) return 0; var v=parseFloat(s); if(isNaN(v)) return 0; return Math.round(v*100); }
   function parsePct(s){ s=arDigits(String(s==null?'':s)).replace(/[^\d.]/g,''); if(s==='') return null; var v=parseFloat(s); if(isNaN(v)) return null; if(v<0) v=0; if(v>100) v=100; return v; }
   function rowPct(sh,row){ return (row.pct==null)? (sh.defaultPct||0) : row.pct; }
@@ -1146,23 +1151,23 @@
     rows.sort(function(a,b){ return String(a.name||'').localeCompare(String(b.name||''),'ar'); });
     var t=sheetTotals(sh);
     var head='<tr><th style="width:8mm">م</th><th>الاسم</th><th>كود الموظف</th><th>الرقم القومي</th>'+
-      '<th>المكافأة</th><th>الخصم %</th><th>قيمة الخصم</th><th>الصافي</th></tr>';
+      '<th>المكافأة</th><th>الخصم ٪</th><th>قيمة الخصم</th><th>الصافي</th></tr>';
     var body=rows.map(function(r,i){
-      return '<tr><td>'+(i+1)+'</td><td>'+esc(r.name)+'</td><td class="num">'+esc(r.code||'')+'</td>'+
-        '<td class="num">'+esc(r.nid||'')+'</td><td class="num">'+money(r.amt)+'</td>'+
-        '<td class="num">'+rowPct(sh,r)+'</td><td class="num">'+money(rowDed(sh,r))+'</td>'+
-        '<td class="num">'+money(rowNet(sh,r))+'</td></tr>';
+      return '<tr><td>'+arNum(i+1)+'</td><td>'+esc(r.name)+'</td><td class="num">'+arNum(esc(r.code||''))+'</td>'+
+        '<td class="num">'+arNum(esc(r.nid||''))+'</td><td class="num">'+arMoney(r.amt)+'</td>'+
+        '<td class="num">'+arDec(rowPct(sh,r))+'٪</td><td class="num">'+arMoney(rowDed(sh,r))+'</td>'+
+        '<td class="num">'+arMoney(rowNet(sh,r))+'</td></tr>';
     }).join('');
-    var total='<tr><th colspan="4">الإجمالي</th><th class="num">'+money(t.amt)+'</th><th></th>'+
-      '<th class="num">'+money(t.ded)+'</th><th class="num">'+money(t.net)+'</th></tr>';
+    var total='<tr><th colspan="4">الإجمالي</th><th class="num">'+arMoney(t.amt)+'</th><th></th>'+
+      '<th class="num">'+arMoney(t.ded)+'</th><th class="num">'+arMoney(t.net)+'</th></tr>';
     var html='<h2>كشف مكافآت</h2>'+
-      '<div class="pmeta">'+esc(sh.label||'')+' · بتاريخ '+fmtDate(sh.date)+' · عدد المستفيدين: '+rows.length+
-      ' · نسبة الخصم: <span dir="ltr">'+(sh.defaultPct||0)+'%</span></div>'+
+      '<div class="pmeta">'+esc(arNum(sh.label||''))+' · بتاريخ '+arDate(sh.date)+' · عدد المستفيدين: '+arNum(rows.length)+
+      ' · نسبة الخصم: '+arDec(sh.defaultPct||0)+'٪</div>'+
       '<table><thead>'+head+'</thead><tbody>'+body+total+'</tbody></table>'+
       '<div class="sign"><div class="sg"><div>المدير العام</div><div class="ln"></div></div>'+
       '<div class="sg"><div>الوحدة الحسابية</div><div class="ln"></div></div>'+
       '<div class="sg"><div>المراجع</div><div class="ln"></div></div></div>'+
-      '<div class="foot">تطبيق «شؤون الموظفين» — بيانات محفوظة على هاتف المدير — طُبع في '+fmtDate(todayISO())+'</div>';
+      '<div class="foot">تطبيق «شؤون الموظفين» — بيانات محفوظة على هاتف المدير — طُبع في '+arDate(todayISO())+'</div>';
     doPrint(html, false);
   }
 
