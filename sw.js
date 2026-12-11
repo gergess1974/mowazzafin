@@ -1,5 +1,5 @@
 /* شؤون الموظفين — عامل الخدمة (عمل كامل بدون إنترنت) */
-var CACHE = 'mowazzafin-v3';
+var CACHE = 'mowazzafin-v4';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon-512.png'];
 
 self.addEventListener('install', function(e){

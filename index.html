@@ -101,6 +101,32 @@
   .lockbox .link{display:block; text-align:center; margin-top:14px; color:var(--brand2); font-size:14px; text-decoration:underline; background:none; border:0; width:100%}
   #app{display:none}
   #app.on{display:block}
+  /* ---------- المكافآت ---------- */
+  .bsheet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+  .bsheet .bt{font-weight:700;font-size:16px}
+  .bsheet .bm{font-size:13px;color:var(--muted);margin-top:2px}
+  .brow{border-bottom:1px solid #eee6d8;padding:10px 0}
+  .brow:last-child{border-bottom:0}
+  .brow .bn{font-weight:600;font-size:15px}
+  .brow .bc{font-size:12px;color:var(--muted);font-weight:400;margin-right:4px}
+  .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  .bdisc{background:#f7f4ec;border-radius:9px;text-align:center;padding:5px 4px}
+  .bdisc .lbl{font-size:11px;color:var(--muted)}
+  .bdisc .val{font-size:16px;font-weight:700;color:#7d2b2b}
+  .bgrid label{font-size:11px;margin:0 0 2px;color:var(--muted);font-weight:600}
+  .bgrid input{width:100%;padding:9px 6px;font-size:16px;text-align:center;border:1px solid #cfc8b9;border-radius:9px;background:#fdfcf9;font-family:inherit;color:var(--ink)}
+  .bgrid input:focus{outline:none;border-color:var(--brand2);box-shadow:0 0 0 3px rgba(23,96,95,.15)}
+  .bnet{background:#eef3f0;border-radius:9px;text-align:center;padding:5px 4px}
+  .bnet .lbl{font-size:11px;color:var(--muted)}
+  .bnet .val{font-size:16px;font-weight:700;color:var(--brand)}
+  .btotals{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+  .btotals>div{background:#f7f4ec;border-radius:10px;padding:8px 4px}
+  .btotals .l{font-size:11px;color:var(--muted)}
+  .btotals .v{font-size:15px;font-weight:700}
+  #print-area .sign{display:flex;justify-content:space-between;margin-top:12mm;font-size:10pt}
+  #print-area .sign .sg{width:30%;text-align:center}
+  #print-area .sign .ln{margin-top:14mm;border-top:1px solid #555}
+  #print-area .num{white-space:nowrap}
   #print-area{display:none}
   @media print{
     @page{ size:A4; margin:12mm }
@@ -254,6 +280,64 @@
     </div>
   </section>
 
+  <!-- ====== المكافآت ====== -->
+  <section class="view" id="view-bonus">
+    <div class="card">
+      <h2>كشف مكافآت جديد</h2>
+      <div class="muted">اختر الفترة ثم اكتب المبالغ أمام الأسماء، والصافي يُحسب وحده.</div>
+      <label for="b-label">عنوان الكشف</label>
+      <input type="text" id="b-label" placeholder="مثال: مكافآت الربع الرابع 2026">
+      <div class="presets" id="b-presets">
+        <button data-p="q">الربع الحالي</button>
+        <button data-p="h">النصف الحالي</button>
+        <button data-p="y">السنة</button>
+      </div>
+      <div class="row2">
+        <div><label for="b-date">تاريخ الكشف</label><input type="date" id="b-date"></div>
+        <div><label for="b-pct">نسبة الخصم للكشف %</label><input type="text" id="b-pct" inputmode="decimal" placeholder="0"></div>
+      </div>
+      <div class="actions"><button class="btn" id="btn-bonus-new">إنشاء الكشف</button></div>
+      <div class="note" style="margin-top:12px">النسبة تُطبَّق على كل الأسماء، ويمكنك تغييرها لاسم واحد داخل الكشف إذا اختلفت.</div>
+    </div>
+    <div class="card">
+      <h2>الكشوف المحفوظة</h2>
+      <div id="bonus-list"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-bonus-edit">
+    <button class="btn ghost small" id="btn-bonus-back" style="margin-bottom:10px">↩ رجوع للكشوف</button>
+    <div class="card">
+      <h2 id="be-title">كشف مكافآت</h2>
+      <label for="be-label">عنوان الكشف</label>
+      <input type="text" id="be-label">
+      <div class="row2">
+        <div><label for="be-date">التاريخ</label><input type="date" id="be-date"></div>
+        <div><label for="be-pct">نسبة الخصم للكشف %</label><input type="text" id="be-pct" inputmode="decimal"></div>
+      </div>
+      <div class="actions">
+        <button class="btn ghost small" id="btn-be-applypct">تطبيق النسبة على الكل</button>
+        <button class="btn ghost small" id="btn-be-sync">تحديث الأسماء</button>
+      </div>
+      <div class="muted" id="be-status" style="margin-top:8px">محفوظ تلقائيًا</div>
+    </div>
+    <div class="card">
+      <div class="btotals">
+        <div><div class="l">إجمالي المكافآت</div><div class="v" id="tot-amt">0.00</div></div>
+        <div><div class="l">إجمالي الخصم</div><div class="v" id="tot-ded">0.00</div></div>
+        <div><div class="l">إجمالي الصافي</div><div class="v" id="tot-net">0.00</div></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btn-be-print">طباعة الكشف</button>
+        <button class="btn ghost small" id="btn-be-csv">ملف CSV</button>
+      </div>
+      <label class="chk" style="border:0;margin-top:10px"><input type="checkbox" id="be-onlyamt"><span>إظهار من لهم مكافأة فقط</span></label>
+    </div>
+    <div class="card">
+      <div id="be-rows"></div>
+    </div>
+  </section>
+
   <!-- ====== البيانات ====== -->
   <section class="view" id="view-data">
     <div class="card">
@@ -305,6 +389,7 @@
   <button data-view="view-list" class="on"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16.5 6.2a2.8 2.8 0 0 1 0 5.4"/><path d="M18 14.8c1.7.6 2.8 2.2 2.8 4.2"/></svg></span>الموظفون</button>
   <button data-view="view-form"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg></span>إضافة</button>
   <button data-view="view-reports"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4.5h10V9"/><rect x="3.5" y="9" width="17" height="7" rx="1.6"/><path d="M7 13.5h10v6H7z"/></svg></span>التقارير</button>
+  <button data-view="view-bonus"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6.5" width="18.4" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span>المكافآت</button>
   <button data-view="view-data"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v10"/><path d="M8.2 10l3.8 3.8 3.8-3.8"/><path d="M4.5 16.5v2.2c0 .7.6 1.3 1.3 1.3h12.4c.7 0 1.3-.6 1.3-1.3v-2.2"/></svg></span>البيانات</button>
 </nav>
 </div>
@@ -390,7 +475,7 @@
     state.unlocked=true;
     $('view-lock').classList.remove('active');
     $('app').classList.add('on');
-    renderList(); renderReports();
+    renderList(); renderReports(); renderBonusList();
     show('view-list');
   }
   function lockNow(){
@@ -432,6 +517,7 @@
       return decObj(key, meta.data).then(function(db){
         if(!db || !Array.isArray(db.employees)) db={employees:[],trash:[]};
         if(!Array.isArray(db.trash)) db.trash=[];
+        if(!Array.isArray(db.bonus)) db.bonus=[];
         state.key=key; state.db=db; writeTry(0);
         enterApp();
       });
@@ -836,6 +922,7 @@
           return decObj(key, env.data).then(function(db){
             if(!db || !Array.isArray(db.employees)) throw new Error('bad');
             if(!Array.isArray(db.trash)) db.trash=[];
+        if(!Array.isArray(db.bonus)) db.bonus=[];
             if(!confirm('ستُستبدل بيانات هذا الهاتف ببيانات النسخة ('+db.employees.length+' موظفًا). هل تريد المتابعة؟')) return;
             state.key=key;
             state.meta={v:2, iter:iter, salt:env.salt, check:env.check, data:env.data, updated:new Date().toISOString()};
@@ -871,6 +958,242 @@
     toast('نُزّل ملف البيانات');
   }
 
+  /* ---------- المكافآت ---------- */
+  var curSheet=null, bSaveTimer=null;
+
+  var DEFAULT_PCT=17.25;
+  function ensureBonus(){
+    if(!Array.isArray(state.db.bonus)) state.db.bonus=[];
+    if(typeof state.db.lastBonusPct!=='number') state.db.lastBonusPct=DEFAULT_PCT;
+    return state.db.bonus;
+  }
+  function money(cents){ var n=(cents||0)/100; return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function parseAmt(s){ s=arDigits(String(s==null?'':s)).replace(/[^\d.]/g,''); if(!s) return 0; var v=parseFloat(s); if(isNaN(v)) return 0; return Math.round(v*100); }
+  function parsePct(s){ s=arDigits(String(s==null?'':s)).replace(/[^\d.]/g,''); if(s==='') return null; var v=parseFloat(s); if(isNaN(v)) return null; if(v<0) v=0; if(v>100) v=100; return v; }
+  function rowPct(sh,row){ return (row.pct==null)? (sh.defaultPct||0) : row.pct; }
+  function rowDed(sh,row){ return Math.round((row.amt||0)*rowPct(sh,row)/100); }
+  function rowNet(sh,row){ return (row.amt||0)-rowDed(sh,row); }
+  function sheetTotals(sh){
+    var live=liveMap();
+    var a=0,d=0;
+    (sh.rows||[]).forEach(function(r){ if(!live[r.empId]) return; a+=(r.amt||0); d+=rowDed(sh,r); });
+    return {amt:a, ded:d, net:a-d, count:(sh.rows||[]).filter(function(r){ return live[r.empId] && (r.amt||0)>0; }).length};
+  }
+  function periodLabel(kind){
+    var d=new Date(), y=d.getFullYear(), m=d.getMonth()+1;
+    if(kind==='q'){ var q=Math.floor((m-1)/3)+1; return 'مكافآت الربع '+(['الأول','الثاني','الثالث','الرابع'][q-1])+' '+y; }
+    if(kind==='h'){ return 'مكافآت النصف '+(m<=6?'الأول':'الثاني')+' '+y; }
+    return 'مكافآت سنة '+y;
+  }
+  function getSheet(id){ return (state.db.bonus||[]).filter(function(x){return x.id===id;})[0]; }
+  function liveMap(){ var m={}; state.db.employees.forEach(function(e){ m[e.id]=e; }); return m; }
+  /* يُزيل من الكشف من لم يعد في قائمة الموظفين، ويضيف الجديد تلقائيًا، ويُحدّث الأسماء */
+  function syncSheet(sh){
+    var live=liveMap(), changed=false, kept=[];
+    (sh.rows||[]).forEach(function(r){
+      var e=live[r.empId];
+      if(!e){ changed=true; return; }
+      if(r.name!==(e.name||'') || r.code!==(e.code||'') || r.nid!==(e.nid||'')){
+        r.name=e.name||''; r.code=e.code||''; r.nid=e.nid||''; changed=true;
+      }
+      kept.push(r);
+    });
+    sh.rows=kept;
+    var have={}; sh.rows.forEach(function(r){ have[r.empId]=1; });
+    state.db.employees.forEach(function(e){
+      if(have[e.id]) return;
+      sh.rows.push({empId:e.id, name:e.name||'', code:e.code||'', nid:e.nid||'', amt:0, pct:null});
+      changed=true;
+    });
+    return changed;
+  }
+
+  function syncBonusForm(){
+    ensureBonus();
+    $('b-pct').value=state.db.lastBonusPct;
+    if(!$('b-date').value) $('b-date').value=todayISO();
+  }
+
+  function renderBonusList(){
+    ensureBonus();
+    syncBonusForm();
+    var box=$('bonus-list');
+    var arr=state.db.bonus.slice().sort(function(a,b){ return String(b.date||'').localeCompare(String(a.date||'')); });
+    if(!arr.length){ box.innerHTML='<div class="empty">لا يوجد كشوف بعد. أنشئ كشفًا جديدًا من الأعلى.</div>'; return; }
+    box.innerHTML='';
+    arr.forEach(function(sh){
+      var t=sheetTotals(sh);
+      var d=document.createElement('div'); d.className='bsheet';
+      d.innerHTML='<div class="bt">'+esc(sh.label||'كشف مكافآت')+'</div>'+
+        '<div class="bm">'+esc(fmtDate(sh.date))+' · '+t.count+' مستفيدًا · إجمالي الصافي '+money(t.net)+'</div>'+
+        '<div class="actions"><button class="btn small" data-open="'+esc(sh.id)+'">فتح وتعديل</button>'+
+        '<button class="btn ghost small" data-print="'+esc(sh.id)+'">طباعة</button>'+
+        '<button class="btn danger small" data-del="'+esc(sh.id)+'">حذف</button></div>';
+      box.appendChild(d);
+    });
+    box.querySelectorAll('[data-open]').forEach(function(b){
+      b.addEventListener('click',function(){ openBonusSheet(b.getAttribute('data-open')); });
+    });
+    box.querySelectorAll('[data-print]').forEach(function(b){
+      b.addEventListener('click',function(){ var sh=getSheet(b.getAttribute('data-print')); if(sh) printBonus(sh); });
+    });
+    box.querySelectorAll('[data-del]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var sh=getSheet(b.getAttribute('data-del')); if(!sh) return;
+        if(!confirm('حذف كشف «'+(sh.label||'')+'» نهائيًا؟')) return;
+        state.db.bonus=state.db.bonus.filter(function(x){ return x.id!==sh.id; });
+        persist(); renderBonusList(); toast('حُذف الكشف');
+      });
+    });
+  }
+
+  function newBonusSheet(){
+    var emps=sorted();
+    if(!emps.length){ alert('لا يوجد موظفون بعد. استورد ملف البيانات أولًا.'); return; }
+    var label=$('b-label').value.trim() || periodLabel('q');
+    var date=$('b-date').value || todayISO();
+    var pct=parsePct($('b-pct').value); if(pct==null) pct=DEFAULT_PCT;
+    ensureBonus(); state.db.lastBonusPct=pct;
+    var rows=emps.map(function(e){
+      return {empId:e.id, name:e.name||'', code:e.code||'', nid:e.nid||'', amt:0, pct:null};
+    });
+    var sh={id:'b'+Date.now(), label:label, date:date, defaultPct:pct, rows:rows,
+      created:new Date().toISOString(), updated:new Date().toISOString()};
+    ensureBonus(); state.db.bonus.push(sh);
+    persist();
+    $('b-label').value=''; $('b-pct').value=pct;
+    openBonusSheet(sh.id);
+  }
+
+  function openBonusSheet(id){
+    var sh=getSheet(id); if(!sh) return;
+    curSheet=sh;
+    if(syncSheet(sh)) persist();
+    $('be-title').textContent=sh.label||'كشف مكافآت';
+    $('be-label').value=sh.label||'';
+    $('be-date').value=sh.date||todayISO();
+    $('be-pct').value=(sh.defaultPct==null?0:sh.defaultPct);
+    $('be-onlyamt').checked=false;
+    $('be-status').textContent='محفوظ تلقائيًا';
+    renderBonusRows();
+    show('view-bonus-edit');
+  }
+
+  function renderBonusRows(){
+    var sh=curSheet; if(!sh) return;
+    var only=$('be-onlyamt').checked;
+    var box=$('be-rows'); box.innerHTML='';
+    var live=liveMap();
+    var list=(sh.rows||[]).filter(function(r){ return live[r.empId]; }).slice().sort(function(a,b){ return String(a.name||'').localeCompare(String(b.name||''),'ar'); });
+    var shown=0;
+    list.forEach(function(r){
+      if(only && !(r.amt>0)) return;
+      shown++;
+      var el=document.createElement('div'); el.className='brow';
+      el.innerHTML='<div class="bn">'+esc(r.name||'بدون اسم')+' <span class="bc">كود '+esc(r.code||'—')+(r.nid?' · '+esc(r.nid):'')+'</span></div>'+
+        '<div class="bgrid">'+
+          '<div><label>المكافأة</label><input class="b-amt" inputmode="decimal" value="'+(r.amt? (r.amt/100) : '')+'"></div>'+
+          '<div><label>الخصم %</label><input class="b-pct" inputmode="decimal" value="'+(r.pct==null?'':r.pct)+'" placeholder="'+(sh.defaultPct||0)+'"></div>'+
+          '<div class="bdisc"><div class="lbl">قيمة الخصم</div><div class="val">'+money(rowDed(sh,r))+'</div></div>'+
+          '<div class="bnet"><div class="lbl">الصافي</div><div class="val">'+money(rowNet(sh,r))+'</div></div>'+
+        '</div>';
+      var amtIn=el.querySelector('.b-amt'), pctIn=el.querySelector('.b-pct');
+      var netEl=el.querySelector('.bnet .val'), dedEl=el.querySelector('.bdisc .val');
+      var refresh=function(){ dedEl.textContent=money(rowDed(sh,r)); netEl.textContent=money(rowNet(sh,r)); updateBonusTotals(); };
+      amtIn.addEventListener('input', function(){ r.amt=parseAmt(amtIn.value); refresh(); queueBonusSave(); });
+      amtIn.addEventListener('blur', function(){ amtIn.value=r.amt? (r.amt/100) : ''; });
+      pctIn.addEventListener('input', function(){ r.pct=parsePct(pctIn.value); refresh(); queueBonusSave(); });
+      pctIn.addEventListener('blur', function(){ pctIn.value=(r.pct==null?'':r.pct); });
+      box.appendChild(el);
+    });
+    if(!shown) box.innerHTML='<div class="empty">لا يوجد من لهم مكافأة في هذا الكشف بعد.</div>';
+    updateBonusTotals();
+  }
+
+  function updateBonusTotals(){
+    if(!curSheet) return;
+    var t=sheetTotals(curSheet);
+    $('tot-amt').textContent=money(t.amt);
+    $('tot-ded').textContent=money(t.ded);
+    $('tot-net').textContent=money(t.net);
+  }
+
+  function queueBonusSave(){
+    if(!curSheet) return;
+    $('be-status').textContent='جارٍ الحفظ…';
+    clearTimeout(bSaveTimer);
+    bSaveTimer=setTimeout(function(){
+      if(!curSheet) return;
+      curSheet.updated=new Date().toISOString();
+      persist().then(function(){ $('be-status').textContent='محفوظ ✓'; });
+    },600);
+  }
+
+  function printBonus(sh){
+    var live=liveMap();
+    var rows=(sh.rows||[]).filter(function(r){ return live[r.empId] && (r.amt||0)>0; });
+    if(!rows.length){ toast('لا توجد مبالغ في هذا الكشف'); return; }
+    rows.sort(function(a,b){ return String(a.name||'').localeCompare(String(b.name||''),'ar'); });
+    var t=sheetTotals(sh);
+    var head='<tr><th style="width:8mm">م</th><th>الاسم</th><th>كود الموظف</th><th>الرقم القومي</th>'+
+      '<th>المكافأة</th><th>الخصم %</th><th>قيمة الخصم</th><th>الصافي</th></tr>';
+    var body=rows.map(function(r,i){
+      return '<tr><td>'+(i+1)+'</td><td>'+esc(r.name)+'</td><td class="num">'+esc(r.code||'')+'</td>'+
+        '<td class="num">'+esc(r.nid||'')+'</td><td class="num">'+money(r.amt)+'</td>'+
+        '<td class="num">'+rowPct(sh,r)+'</td><td class="num">'+money(rowDed(sh,r))+'</td>'+
+        '<td class="num">'+money(rowNet(sh,r))+'</td></tr>';
+    }).join('');
+    var total='<tr><th colspan="4">الإجمالي</th><th class="num">'+money(t.amt)+'</th><th></th>'+
+      '<th class="num">'+money(t.ded)+'</th><th class="num">'+money(t.net)+'</th></tr>';
+    var html='<h2>كشف مكافآت</h2>'+
+      '<div class="pmeta">'+esc(sh.label||'')+' · بتاريخ '+fmtDate(sh.date)+' · عدد المستفيدين: '+rows.length+
+      ' · نسبة الخصم: <span dir="ltr">'+(sh.defaultPct||0)+'%</span></div>'+
+      '<table><thead>'+head+'</thead><tbody>'+body+total+'</tbody></table>'+
+      '<div class="sign"><div class="sg"><div>المدير العام</div><div class="ln"></div></div>'+
+      '<div class="sg"><div>الوحدة الحسابية</div><div class="ln"></div></div>'+
+      '<div class="sg"><div>المراجع</div><div class="ln"></div></div></div>'+
+      '<div class="foot">تطبيق «شؤون الموظفين» — بيانات محفوظة على هاتف المدير — طُبع في '+fmtDate(todayISO())+'</div>';
+    doPrint(html, false);
+  }
+
+  function exportBonusCSV(){
+    var sh=curSheet; if(!sh) return;
+    var rows=(sh.rows||[]).filter(function(r){ return (r.amt||0)>0; });
+    if(!rows.length){ toast('لا توجد مبالغ في هذا الكشف'); return; }
+    if(!confirm('هذا الملف مفتوح بلا قفل وفيه أرقام قومية. احفظه على جهازك ولا ترسله. متابعة؟')) return;
+    rows.sort(function(a,b){ return String(a.name||'').localeCompare(String(b.name||''),'ar'); });
+    var t=sheetTotals(sh);
+    var lines=[['م','الاسم','كود الموظف','الرقم القومي','المكافأة','نسبة الخصم','قيمة الخصم','الصافي'].map(csvCell).join(',')];
+    rows.forEach(function(r,i){
+      lines.push([i+1, r.name, r.code||'', r.nid||'', (r.amt/100).toFixed(2), rowPct(sh,r),
+        (rowDed(sh,r)/100).toFixed(2), (rowNet(sh,r)/100).toFixed(2)].map(csvCell).join(','));
+    });
+    lines.push(['','الإجمالي','','',(t.amt/100).toFixed(2),'',(t.ded/100).toFixed(2),(t.net/100).toFixed(2)].map(csvCell).join(','));
+    download('mowazzafin-bonus-'+todayISO()+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');
+    toast('نُزّل ملف الكشف');
+  }
+
+  function syncBonusNames(){
+    var sh=curSheet; if(!sh) return;
+    var have={}; (sh.rows||[]).forEach(function(r){ have[r.empId]=1; });
+    var added=0;
+    sorted().forEach(function(e){
+      if(have[e.id]) return;
+      sh.rows.push({empId:e.id, name:e.name||'', code:e.code||'', nid:e.nid||'', amt:0, pct:null});
+      added++;
+    });
+    if(!added){ toast('كل الأسماء موجودة بالفعل'); return; }
+    persist(); renderBonusRows(); toast('أُضيف '+added+' اسمًا');
+  }
+
+  function applyDefaultPct(){
+    var sh=curSheet; if(!sh) return;
+    var pct=parsePct($('be-pct').value); if(pct==null) pct=0;
+    if(!confirm('سيُلغى أي خصم خاص بأسماء معيّنة، وتُطبَّق نسبة '+pct+'% على الجميع. متابعة؟')) return;
+    sh.defaultPct=pct;
+    (sh.rows||[]).forEach(function(r){ r.pct=null; });
+    persist(); renderBonusRows(); toast('طُبّقت النسبة على الجميع');
+  }
   /* ---------- المحذوفون ---------- */
   var trashView=document.createElement('section');
   trashView.className='view'; trashView.id='view-trash';
@@ -997,6 +1320,7 @@
         if(v==='view-form'){ openForm(null); return; }
         if(v==='view-list'){ renderList(); }
         if(v==='view-reports'){ renderReports(); }
+        if(v==='view-bonus'){ renderBonusList(); syncBonusForm(); }
         show(v);
       });
     }
@@ -1040,6 +1364,32 @@
     $('btn-change-pin').addEventListener('click', changePin);
     $('btn-reset').addEventListener('click', resetAll);
     $('btn-trash').addEventListener('click', function(){ renderTrash(); show('view-trash'); });
+
+    var bps=document.querySelectorAll('#b-presets button');
+    for(var bp=0;bp<bps.length;bp++) bps[bp].addEventListener('click', function(){
+      var kind=this.getAttribute('data-p');
+      $('b-label').value=periodLabel(kind);
+      for(var q=0;q<bps.length;q++) bps[q].classList.toggle('on', bps[q]===this);
+    });
+    if(!$('b-date').value) $('b-date').value=todayISO();
+    ensureBonus();
+    $('b-pct').value=state.db.lastBonusPct;
+    $('btn-bonus-new').addEventListener('click', newBonusSheet);
+    $('btn-bonus-back').addEventListener('click', function(){ renderBonusList(); show('view-bonus'); });
+    $('btn-be-print').addEventListener('click', function(){ if(curSheet) printBonus(curSheet); });
+    $('btn-be-csv').addEventListener('click', exportBonusCSV);
+    $('btn-be-sync').addEventListener('click', syncBonusNames);
+    $('btn-be-applypct').addEventListener('click', applyDefaultPct);
+    $('be-onlyamt').addEventListener('change', renderBonusRows);
+    $('be-label').addEventListener('input', function(){ if(curSheet){ curSheet.label=this.value; $('be-title').textContent=this.value||'كشف مكافآت'; queueBonusSave(); } });
+    $('be-date').addEventListener('change', function(){ if(curSheet){ curSheet.date=this.value; queueBonusSave(); } });
+    $('be-pct').addEventListener('input', function(){
+      if(!curSheet) return;
+      var v=parsePct(this.value); curSheet.defaultPct=(v==null?0:v); state.db.lastBonusPct=curSheet.defaultPct;
+      var ps=document.querySelectorAll('.b-pct');
+      for(var z=0;z<ps.length;z++) ps[z].setAttribute('placeholder', curSheet.defaultPct);
+      renderBonusRows(); queueBonusSave();
+    });
 
     document.addEventListener('visibilitychange', function(){
       if(document.hidden){ hiddenAt=Date.now(); }
