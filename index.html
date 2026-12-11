@@ -1131,8 +1131,18 @@
 
   function printBonus(sh){
     var live=liveMap();
-    var rows=(sh.rows||[]).filter(function(r){ return live[r.empId] && (r.amt||0)>0; });
+    var allRows=(sh.rows||[]).filter(function(r){ return live[r.empId]; });
+    var rows=allRows.filter(function(r){ return (r.amt||0)>0; });
     if(!rows.length){ toast('لا توجد مبالغ في هذا الكشف'); return; }
+    var zero=allRows.filter(function(r){ return !(r.amt||0); });
+    if(zero.length){
+      var lines=zero.slice(0,15).map(function(r){ return '• '+r.name+(r.code? ' (كود '+r.code+')' : ''); }).join('\n');
+      var more=(zero.length>15)? ('\n… و'+(zero.length-15)+' غيرهم') : '';
+      var msg='هؤلاء بلا مبلغ:\n'+lines+more+'\n\n'+
+        'على الكشف: '+allRows.length+' موظفًا · لهم مبلغ: '+rows.length+' · بلا مبلغ: '+zero.length+'\n\n'+
+        'هل تطبع الكشف؟ (إن ألغيت، اكتب مبالغهم ثم اطبع مرة أخرى)';
+      if(!confirm(msg)){ $('print-area').innerHTML=''; return; }
+    }
     rows.sort(function(a,b){ return String(a.name||'').localeCompare(String(b.name||''),'ar'); });
     var t=sheetTotals(sh);
     var head='<tr><th style="width:8mm">م</th><th>الاسم</th><th>كود الموظف</th><th>الرقم القومي</th>'+
